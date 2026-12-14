@@ -165,8 +165,9 @@ signatures.
 
 The `sign_final` jobs also sign each OCI image with the private key that
 matches `cosign.pub`, when the `COSIGN_PRIVATE_KEY` secret is set. The jobs get
-that secret from the `release` environment. Installed machines do not check
-this signature yet; #478 tracks a container policy that checks it.
+that secret from the `release` environment. Installed machines verify it via
+`/etc/containers/policy.json`: `ghcr.io/tuna-os/tromso` requires
+`sigstoreSigned` with `/usr/lib/pki/containers/tromso.pub` (#659).
 
 Each identity pattern ends with `@refs/heads/main$`. The certificate records
 the branch that ran the workflow, and `main` is the only protected branch. A

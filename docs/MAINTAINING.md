@@ -101,7 +101,8 @@ build first.
 - A `paths:` filter on a workflow that has a required check.
 - A pre-built binary in place of a source build. `AGENTS.md` gives the reason.
 - A change to `/etc/containers/policy.json` that accepts more than before.
-  Issue #478 tracks the approved plan to verify signatures on update.
+  `elements/tromso/containers-config.bst` enforces `sigstoreSigned` for
+  `ghcr.io/tuna-os/tromso` (#659).
 
 When you are not sure, request changes and say what proof you need.
 

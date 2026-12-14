@@ -56,8 +56,9 @@ instructions in README.md use that identity. `build-final.yml` has no
 
 The second signature uses the private key that matches `cosign.pub`. The jobs
 get it from the `COSIGN_PRIVATE_KEY` secret of the `release` environment
-(#618). When that secret is not set, the step skips this signature. #478 tracks
-a container policy that checks the key signature on installed machines.
+(#618). When that secret is not set, the step skips this signature. The
+container policy in `elements/tromso/containers-config.bst` requires this key
+signature for `ghcr.io/tuna-os/tromso` on installed machines (#659).
 
 Free GitHub runners can't hold the whole KDE build, so it's split:
 

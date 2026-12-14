@@ -36,12 +36,15 @@ Tromso images are:
 - Installed with sshd off and Plasma's screen lock on. An administrator can
   enable sshd locally; root login then needs a key.
 
-Installed machines do not verify the cosign signature on `bootc upgrade`.
-The shipped `/etc/containers/policy.json` uses `insecureAcceptAnything`, so
-GHCR over TLS is the only authentication on the update path. The keyless
-signature supports the manual `cosign verify` command in `README.md`.
-Anyone who can write the `:latest` tag can serve a root filesystem that
-machines install.
+Installed machines verify the cosign signature on `bootc upgrade`. The image
+contains `/etc/containers/policy.json`. The `default` rule uses
+`insecureAcceptAnything`, so other registries stay open. The rule for
+`ghcr.io/tuna-os/tromso` uses `sigstoreSigned`. It requires a signature by
+the key at `/usr/lib/pki/containers/tromso.pub`, and the signed identity must
+match the repository. `/etc/containers/registries.d/tuna-os-tromso.yaml`
+sets `use-sigstore-attachments: true` for `ghcr.io/tuna-os/tromso`. An unsigned
+image, or an image with a signature by a wrong key, is refused. The keyless
+signature still supports the manual `cosign verify` command in `README.md`.
 
 ## Supply Chain Security
 
